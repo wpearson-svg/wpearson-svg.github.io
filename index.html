@@ -668,6 +668,27 @@
   .project-definitions div + div { margin-top: 0.6rem; }
   .project-definitions dt { display: inline; font-style: italic; font-weight: 500; color: var(--p-accent); margin-right: 0.4rem; }
   .project-definitions dd { display: inline; margin: 0; font-size: 0.95rem; }
+  /* Dungeon Table Book: the dark table behind the book, its paper and orange corners. */
+  .project--dungeon-table-book {
+    --p-bg: #2b2024;
+    --p-card: #3a2b2e;
+    --p-line: #8d5f4a;
+    --p-text: #ffe8c8;
+    --p-muted: #d9b899;
+    --p-accent: #ffa64d;
+    --p-link: #e5b580;
+    --p-btn: #ffd8a9;
+    --p-btn-text: #45282a;
+    overflow-wrap: break-word;
+  }
+  .project--dungeon-table-book .project-facts { margin-bottom: 1.5rem; }
+  .project--dungeon-table-book .project-text + .project-text,
+  .project--dungeon-table-book .project-item figure + p { margin-top: 1rem; }
+  .project--dungeon-table-book figure a { display: block; margin: 0 auto; border-radius: 10px; }
+  .project--dungeon-table-book .project-figure--tall a { max-width: 24rem; }
+  .project--dungeon-table-book .project-figure--phone a { max-width: 18rem; }
+  .project--isa .project-text + .project-text { margin-top: 1rem; }
+  .project--mirestrider .project-text + .project-list { margin-top: 1rem; }
 </style>
 </head>
 <body>
@@ -737,10 +758,21 @@
             <p class="meta">Personal project &middot; Designer, product owner and tester &middot; Built with Claude</p>
             <ul>
               <li>A custom client for Achaea, a text-based multiplayer game, that turns the game&rsquo;s map into a walkable 3D world with a slide-in terminal for the text.</li>
-              <li>Includes a scripting engine (aliases, triggers, timers, keybinds, live windows) built on plain JSON rules, with an in-game editor and a test field, so a non-programmer can use it.</li>
+              <li>Includes a scripting engine (aliases, triggers, timers, keybinds, live windows). Rules are stored as data. An in-game editor and test field let me make most tools without code.</li>
               <li>Built with safety in mind: a master switch that halts the rules, a rate limit on commands sent by rules, and my own project rule of no unattended play. The switch and the limit support that rule but cannot enforce it by themselves. The 3D view is for exploring and travel, and play stays in the terminal.</li>
               <li>A working project in development. Some features were seen working in an offline check; others are covered only by automated tests, and not every test passes. Source is private.</li>
               <li><a href="#mirestrider">More about MireStrider below</a></li>
+            </ul>
+          </div>
+          <div class="work-entry">
+            <h3>Dungeon Table Book</h3>
+            <p class="meta">Personal project &middot; Solo developer &middot; Built with AI as a major tool</p>
+            <ul>
+              <li>A book of dice tables for tabletop role-playing games, for Windows and Android.</li>
+              <li>Made so that tables are quick to find and use again and again.</li>
+              <li>My private edition also builds dragon treasure hoards and saves them.</li>
+              <li>A separate edition using only SRD material is in progress and not yet released.</li>
+              <li><a href="#dungeon-table-book">More about Dungeon Table Book below</a></li>
             </ul>
           </div>
         </div>
@@ -764,7 +796,7 @@
             <p class="meta">Technology Intern &middot; Second Star Collective &middot; Project Lead</p>
             <ul>
               <li>Led a three-person team responding to an RFP from an international member association: an assistant that helps volunteer chapter leaders find and understand approved information without replacing the human support team.</li>
-              <li>Our proposal won among three competing teams in the first sprint. We then built an AI-assisted working prototype over two more sprints and presented it to the client.</li>
+              <li>Our proposal won among three competing teams in the first sprint. We then built an AI-assisted working prototype over two more sprints, presented it to the client and won the final presentation too.</li>
               <li>Led the plan and coordinated testing and the final presentation. Built the front end, two dashboards (one for the support team, one for system health and settings), and a launcher that starts and monitors the whole system, all AI-assisted.</li>
               <li>Designed the testing method: real questions sent through the prototype with every step checked, then fixed what testing found.</li>
               <li>The prototype demonstrated answers drawn only from approved content and shown with their sources, sensitive or uncovered questions handed to a person, checks on every answer before it is shown, rules the client's own team could change without a developer, and multilingual support.</li>
@@ -952,7 +984,7 @@
     <dl class="project-facts">
       <div><dt>Team</dt><dd>Second Star Collective, three people, in the i.c.stars program</dd></div>
       <div><dt>My role</dt><dd>Project Lead</dd></div>
-      <div><dt>Result</dt><dd>Selected as the winning solution at the final presentation, November 2026</dd></div>
+      <div><dt>Result</dt><dd>Won both the proposal round and the final presentation, November 2026</dd></div>
     </dl>
 
     <div class="gallery" id="isaGallery" role="region" aria-roledescription="carousel" aria-label="Isa screenshots">
@@ -1035,9 +1067,11 @@
     <div class="project-group">
       <h3>What Isa does</h3>
       <ul class="project-list">
-        <li><strong>Answers with sources.</strong> Leaders ask in plain language and get an answer drawn only from the association&rsquo;s approved documents, with the page it came from. It also works in Spanish and Amharic.</li>
+        <li><strong>Answers with sources.</strong> The client&rsquo;s request for proposals (RFP) required answers to come only from approved documents, with sources shown. Leaders ask in plain language and see the page each answer came from. It also works in Spanish and Amharic.</li>
+        <li><strong>Exact wording first.</strong> When the database search finds the answer, Isa uses the document&rsquo;s exact wording. If the search fails, the AI can write an answer using only the relevant passages. This suits more complex questions, where the full answer may be spread across several sources and a single unified answer is better. That answer is checked against the sources, and if it fails, Isa uses exact wording instead.</li>
         <li><strong>Knows when a person should answer.</strong> Questions outside its scope are turned away politely, and sensitive ones go to the support team as a ticket with a reference number.</li>
-        <li><strong>Guides new presidents.</strong> A 90-day Today view sets out each week&rsquo;s steps, a succession notebook passes from one president to the next, and a Listen Library reads documents aloud.</li>
+        <li><strong>Supports new presidents.</strong> The client&rsquo;s documents on its review of the chapter experience showed that onboarding was the top issue. The Today view addresses it with weekly steps over 90 days. The succession notebook passes knowledge and lessons from one president to the next. It&rsquo;s meant to give them a sense of belonging to something bigger, supported from the start by the people who came before. A Listen Library reads documents aloud.</li>
+        <li><strong>Client control.</strong> The client&rsquo;s team can change rules without a developer.</li>
       </ul>
     </div>
 
@@ -1045,14 +1079,16 @@
       <h3>What I did as Project Lead</h3>
       <ul class="project-list">
         <li>Led the plan and coordinated the team across three sprints, from the proposal to the final presentation.</li>
+        <li><strong>Made a hard call on scope.</strong> We cut additions we knew would add great value, to make time to prepare for the final presentation.</li>
         <li>Built the chat interface, the two dashboards the client&rsquo;s team would use to run Isa (one for rules and settings, one for content health), and a launcher that starts and monitors the whole system, all AI-assisted.</li>
-        <li>Designed the testing method: real questions sent through the prototype with every step checked, then fixed what testing found.</li>
+        <li><strong>Tested and fixed.</strong> I designed the testing method: real questions sent through the prototype with every step checked. In our initial sprint 2 version, the database search returned fragments of text around an answer instead of the correct passage. We overhauled how the system assessed text before showing it to a user.</li>
       </ul>
     </div>
 
     <div class="project-group">
       <h3>Outcome</h3>
-      <p class="project-text">The client panel selected our solution as the winner. Its feedback singled out the onboarding guide, the content dashboard and the branding.</p>
+      <p class="project-text">We won both rounds. The proposal round was &ldquo;this is the app we would build&rdquo;: our proposal, responding to the client&rsquo;s RFP, was chosen over those of two other teams. The final presentation was &ldquo;this is the app we built&rdquo;: the client panel selected our solution as the winner. Its feedback singled out the onboarding guide, the content dashboard and the branding.</p>
+      <p class="project-text">This was a prototype test in an isolated environment, with stand-in systems as part of the design. Nothing was delivered to the client as a product.</p>
     </div>
 
     <p class="project-top"><a href="#paths">Back to the tiles</a></p>
@@ -1067,7 +1103,7 @@
     <dl class="project-facts">
       <div><dt>Platforms</dt><dd>Windows desktop and Android</dd></div>
       <div><dt>License</dt><dd>Free and open source (AGPL-3.0)</dd></div>
-      <div><dt>Built</dt><dd>AI-assisted, with Claude as the coding partner</dd></div>
+      <div><dt>My role</dt><dd>Ideas and design. Claude did the coding and helped with research.</dd></div>
     </dl>
     <a class="project-link" href="https://github.com/wpearson-svg/job_search_app">View the source on GitHub</a>
 
@@ -1077,11 +1113,16 @@
     <p class="project-note">All screenshots use made-up demo data: a sample user and fictional companies.</p>
 
     <div class="project-group">
+      <h3>Why I built it</h3>
+      <p class="project-text">In my view, traditional job sites focus on employers and use job seekers to attract them. I found few or no features that focus on helping people actually get hired. I believe these sites have little reason to add them: the fewer people looking for jobs, the less the sites are needed. I think WildThing&rsquo;s features would be easy for them to add, but I don&rsquo;t expect them to, because they see no real benefit.</p>
+    </div>
+
+    <div class="project-group">
       <h3>What it does</h3>
 
       <div class="project-item">
         <h4>Find</h4>
-        <p>One button fetches postings from several sources, including major job boards, USAJOBS, and company boards. Each source can be switched on or off. Any posting can also be pasted in, or shared to the phone app from a browser. Duplicates listed on several sites are merged into one posting that keeps every link, and postings outside the places the user can work are dropped.</p>
+        <p>One button gathers postings from sources including major job boards, USAJOBS and company boards. It merges duplicates and drops jobs outside the places the user can work. Postings can also be pasted in or shared from a phone browser.</p>
       </div>
 
       <div class="project-item">
@@ -1102,7 +1143,7 @@
 
       <div class="project-item">
         <h4>Apply</h4>
-        <p>Each posting can produce a tailored resume, a cover letter, or interview prep. WildThing never calls an AI itself. It writes a request, either to copy and paste or as a file in a shared folder, and any assistant that can read and write files picks it up. The replies are filed with their postings, and every request tells the AI to use only facts from the user&rsquo;s own resume.</p>
+        <p>Each posting can produce a tailored resume, a cover letter or interview prep using the user&rsquo;s own AI. Replies are filed with their postings.</p>
         <figure>
           <img src="images/wildthing/06-ai-queue.png" width="1440" height="900" loading="lazy" decoding="async" alt="The AI queue page, showing two requests waiting for the assistant&rsquo;s replies.">
         </figure>
@@ -1110,7 +1151,7 @@
 
       <div class="project-item">
         <h4>Track</h4>
-        <p>Each application moves through Saved, Applied, Phone screen, Interview, and Offer, with dates and notes. Applications with no news after 14 days are flagged for a follow-up, and interviews get calendar links. A weekly summary counts what was sent and what moved forward, as plain text ready to paste into a check-in.</p>
+        <p>Applications move from Saved through Applied, Phone screen, Interview and Offer, with dates and notes. Follow-ups are flagged after 14 days without news, and interviews get calendar links. After hundreds of applications, the effort can blur together and feel like nothing. The weekly summary shows your work in real numbers, which can help you keep going. You can share them and be proud of the work you&rsquo;re doing.</p>
         <figure>
           <img src="images/wildthing/03-applications.png" width="1440" height="900" loading="lazy" decoding="async" alt="The Applications page: counts by status, upcoming interviews, and a follow-up flag.">
         </figure>
@@ -1118,7 +1159,7 @@
 
       <div class="project-item">
         <h4>Desktop and phone</h4>
-        <p>The Android app has the same features as the desktop app, and the two stay in step through Google Drive or the user&rsquo;s own WebDAV server. On narrow screens the menu slides over the page and postings become cards.</p>
+        <p>Users can manage jobs, applications and interviews on the go. On narrow screens, the menu slides over the page and postings become cards.</p>
         <figure class="project-figure--narrow">
           <img src="images/wildthing/09-phone-views.png" width="1000" height="900" loading="lazy" decoding="async" alt="Postings and a posting page on a phone-sized screen.">
         </figure>
@@ -1128,18 +1169,23 @@
     <div class="project-group">
       <h3>Design decisions</h3>
       <ul class="project-list">
-        <li><strong>Private by default.</strong> Everything runs on the user&rsquo;s own devices, with no WildThing account, no server, and no tracking. Personal data stays outside the app folder, and keys are never shown again once saved.</li>
-        <li><strong>Bring your own AI.</strong> Calling a model directly would mean an account, a bill, and a resume leaving through a third party. WildThing writes plain-text requests and reads the replies back, so any assistant that can work with files can do the writing, and copy and paste always works.</li>
+        <li><strong>Self-hosted and private.</strong> I chose not to make this a web app where I host user data and might profit from it. That isn&rsquo;t necessarily a hard choice yet, but sticking with it might be later. Everything runs on the user&rsquo;s own devices, with no WildThing account, server or tracking. Personal data stays outside the app folder, and keys are never shown again once saved.</li>
+        <li><strong>Bring your own AI.</strong> Calling a model directly would mean an account, a bill and a resume leaving through a third party. WildThing never calls an AI itself. It writes a request to copy and paste or save in a shared folder, and an assistant that can work with files can pick it up. The AI only reads and creates files there and never edits yours. Every request tells it to use only facts from your resume.</li>
         <li><strong>Honest scoring.</strong> The score comes from a skill list, not from a model that might be confidently wrong. The app shows which words matched, so a user can see why a score is what it is and correct it. Its own documentation says it plainly: matching is a word list, not understanding.</li>
-        <li><strong>One behaviour, two apps.</strong> The desktop and Android apps are separate, but they must behave the same, and shared test cases check that they do.</li>
+        <li><strong>One behaviour, two apps.</strong> A phone app without the desktop&rsquo;s features would defeat the point. The two apps are separate but must behave the same, and shared test cases check that they do.</li>
         <li><strong>Sync without a server.</strong> The two devices share a folder in Google Drive or on any WebDAV server. Changes made on both devices are caught, and the user chooses which to keep.</li>
-        <li><strong>A calm, plain interface.</strong> Forest green and gold, the system font, no emoji, and short sentences that say what happened and what to do next.</li>
+        <li><strong>Room to work, easy to read.</strong> I took the idea of collapsible side panels from other modern interfaces. They make better use of wide screens while keeping important information centered in the window. I chose forest green and gold for two reasons. I wanted a look that was the opposite of other job sites. I also find forest green and gold more comfortable for searching through job postings. Plain black-and-white or blue screens are harder on my eyes.</li>
       </ul>
     </div>
 
     <div class="project-group">
       <h3>Tech</h3>
-      <p class="project-text">The desktop app runs locally in Python with a browser interface and a local database. The Android app is written in Kotlin. Both were built with Claude.</p>
+      <p class="project-text">The desktop app runs locally in Python with a browser interface and a local database. The Android app is written in Kotlin.</p>
+    </div>
+
+    <div class="project-group">
+      <h3>Current status</h3>
+      <p class="project-text">WildThing has been tested on Windows and Android.</p>
     </div>
 
     <p class="project-top"><a href="#paths">Back to the tiles</a></p>
@@ -1160,7 +1206,11 @@
         <dd>One who walks with long steps. Here, a new way to travel the game world on that map.</dd>
       </div>
     </dl>
-    <p class="project-text">It is made in Godot with GDScript. The look is deliberately stylised.</p>
+    <dl class="project-facts">
+      <div><dt>Built with</dt><dd>Godot and GDScript</dd></div>
+      <div><dt>My role</dt><dd>Direction, decisions, testing and version control</dd></div>
+      <div><dt>AI&rsquo;s role</dt><dd>Claude wrote the code and kept the documents current under my written rules</dd></div>
+    </dl>
     <p class="project-text">The interface screenshots show the client running offline with made-up sample data. No live game session or real character appears in them.</p>
 
     <div class="project-group">
@@ -1194,33 +1244,38 @@
           </div>
           <button type="button" class="selector-strip selector-strip--next" data-dir="1" aria-label="Next screenshot" hidden>&rsaquo;</button>
           <div class="selector-captions" aria-live="polite">
-            <p class="selector-caption">The client builds each area from map data, so room names and the links between rooms come from the data. I can walk it in first person, open a full map, and take exits that lead to other areas.</p>
-            <p class="selector-caption">In Cyrene, roads run through the streets as continuous ribbons with rounded bends.</p>
-            <p class="selector-caption">Special places can have their own pieces, such as this fortress gate with its portcullis raised.</p>
-            <p class="selector-caption">This is Centre Crossing. The doorway leads into the clock tower, and the tower itself is not modelled yet.</p>
+            <p class="selector-caption">Room names and connections come from map data. I decided early that locations and their relationships would never come from outside summaries or guesses. This keeps the 3D world true to that data. I can walk it in first person and take exits to other areas.</p>
+            <p class="selector-caption">In Cyrene, roads are continuous ribbons with rounded bends.</p>
+            <p class="selector-caption">Special places can have their own pieces, like this gate.</p>
+            <p class="selector-caption">At Centre Crossing, the doorway leads into the clock tower. The tower isn&rsquo;t modeled yet.</p>
           </div>
           <p class="selector-count" aria-hidden="true" hidden>1 of 4</p>
         </div>
       </div>
 
       <div class="project-item">
-        <h4>City theming</h4>
-        <figure>
-          <a href="images/mirestrider/06_theme_compare.webp" aria-label="Open full size: Two aerial views side by side: Cyrene with marble walls and blue roofs, and Ashtan with plain stone walls and red roofs.">
-            <img src="images/mirestrider/06_theme_compare.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Two aerial views side by side: Cyrene with marble walls and blue roofs, and Ashtan with plain stone walls and red roofs.">
-          </a>
-        </figure>
-        <p>A theme file gives a city its materials and fittings: for Cyrene, marble walls, columns, blue hipped roofs and iron fittings. Cyrene is the only theme so far, shown here beside Ashtan without one (two shots combined into one image).</p>
-      </div>
-
-      <div class="project-item">
-        <h4>Distant skylines</h4>
-        <figure>
-          <a href="images/mirestrider/05_vista_stack.webp" aria-label="Open full size: Layers of hazy mountain ridges and building silhouettes fading into the sky beyond a wide stretch of water.">
-            <img src="images/mirestrider/05_vista_stack.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Layers of hazy mountain ridges and building silhouettes fading into the sky beyond a wide stretch of water.">
-          </a>
-        </figure>
-        <p>Flat silhouette layers surround the city and fade into the haze. In Cyrene they change with my position on the map, and the ridges give way to water towards the south. Cyrene is the only area with a skyline file. Using room tags to drive skylines is planned.</p>
+        <h4>City themes and skylines</h4>
+        <div class="selector" role="region" aria-roledescription="carousel" aria-label="City themes and skylines screenshots" tabindex="0">
+          <button type="button" class="selector-strip selector-strip--prev" data-dir="-1" aria-label="Previous screenshot" hidden>&lsaquo;</button>
+          <div class="selector-stage">
+            <figure class="selector-slide">
+              <a href="images/mirestrider/06_theme_compare.webp" aria-label="Open full size: Two aerial views side by side: Cyrene with marble walls and blue roofs, and Ashtan with plain stone walls and red roofs.">
+                <img src="images/mirestrider/06_theme_compare.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Two aerial views side by side: Cyrene with marble walls and blue roofs, and Ashtan with plain stone walls and red roofs.">
+              </a>
+            </figure>
+            <figure class="selector-slide">
+              <a href="images/mirestrider/05_vista_stack.webp" aria-label="Open full size: Layers of hazy mountain ridges and building silhouettes fading into the sky beyond a wide stretch of water.">
+                <img src="images/mirestrider/05_vista_stack.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Layers of hazy mountain ridges and building silhouettes fading into the sky beyond a wide stretch of water.">
+              </a>
+            </figure>
+          </div>
+          <button type="button" class="selector-strip selector-strip--next" data-dir="1" aria-label="Next screenshot" hidden>&rsaquo;</button>
+          <div class="selector-captions" aria-live="polite">
+            <p class="selector-caption">Achaea&rsquo;s cities have strong identities, and I wanted walking through each to feel different. Theme files set a city&rsquo;s materials and fittings. Cyrene is the only theme so far, shown beside Ashtan without one (two shots combined).</p>
+            <p class="selector-caption">Layered skylines add a sense of place. Cyrene&rsquo;s change with my position, with water toward the south. It&rsquo;s the only area with a skyline file. Using room tags to drive skylines is planned.</p>
+          </div>
+          <p class="selector-count" aria-hidden="true" hidden>1 of 2</p>
+        </div>
       </div>
 
       <div class="project-item">
@@ -1230,7 +1285,7 @@
             <img src="images/mirestrider/07_minimap_fullmap.webp" width="1280" height="720" loading="lazy" decoding="async" alt="A full-screen room map with a hover box listing the exits of Centre Crossing, and the minimap inset in the corner.">
           </a>
         </figure>
-        <p>The minimap stays on screen while I walk, and the M key opens the full map, where hovering over a room lists its exits. The minimap is inset into this picture so both can be seen together.</p>
+        <p>The minimap stays on screen while I walk. The M key opens the full map, where hovering over a room lists its exits.</p>
       </div>
 
       <div class="project-item">
@@ -1251,21 +1306,16 @@
           </div>
           <button type="button" class="selector-strip selector-strip--next" data-dir="1" aria-label="Next screenshot" hidden>&rsaquo;</button>
           <div class="selector-captions" aria-live="polite">
-            <p class="selector-caption">In terminal mode the text fills the screen, with buttons for the windows along the top, an entry line at the bottom, and the minimap and vitals kept on the right. The text in this picture is a sample I wrote to describe the client.</p>
-            <p class="selector-caption">The backquote key shrinks the terminal to a column docked over the 3D view, so incoming text stays visible while I walk, and brings it back again. Vitals, balance and equilibrium sit under the minimap.</p>
+            <p class="selector-caption">The terminal can fill the screen for text play. The text shown is a sample I wrote.</p>
+            <p class="selector-caption">The backquote key docks it over the 3D view, so I can follow incoming text while walking. The 3D view is for exploring; fighting and other play stay in the terminal.</p>
           </div>
           <p class="selector-count" aria-hidden="true" hidden>1 of 2</p>
         </div>
       </div>
 
       <div class="project-item">
-        <h4>Rules</h4>
-        <p>I can make aliases, triggers, timers, keybinds, reactions to the game&rsquo;s structured data messages (GMCP), functions and script files. Rules are stored as data, and scripts are written in GDScript.</p>
-      </div>
-
-      <div class="project-item">
-        <h4>The rule editor and its test field</h4>
-        <div class="selector" role="region" aria-roledescription="carousel" aria-label="The rule editor and its test field screenshots" tabindex="0">
+        <h4>Rules without learning to program</h4>
+        <div class="selector" role="region" aria-roledescription="carousel" aria-label="Rules without learning to program screenshots" tabindex="0">
           <button type="button" class="selector-strip selector-strip--prev" data-dir="-1" aria-label="Previous screenshot" hidden>&lsaquo;</button>
           <div class="selector-stage">
             <figure class="selector-slide">
@@ -1281,8 +1331,8 @@
           </div>
           <button type="button" class="selector-strip selector-strip--next" data-dir="1" aria-label="Next screenshot" hidden>&rsaquo;</button>
           <div class="selector-captions" aria-live="polite">
-            <p class="selector-caption">Each kind of rule has its own tab. For an alias like this one, I type a sample line and see whether it matches, what it captured and what it would do, before using it for real.</p>
-            <p class="selector-caption">A rule&rsquo;s actions are a numbered list, and an If action can carry on, stop or skip to another step.</p>
+            <p class="selector-caption">I can build aliases, triggers, timers, keybinds and buttons in the editor without writing code. A test field shows what a rule would do before I use it.</p>
+            <p class="selector-caption">Actions form a numbered list with &ldquo;If&rdquo; tests. GDScript files handle logic those actions can&rsquo;t. Claude wrote the scripts for me, so my own tools haven&rsquo;t required me to write GDScript.</p>
           </div>
           <p class="selector-count" aria-hidden="true" hidden>1 of 2</p>
         </div>
@@ -1306,8 +1356,8 @@
           </div>
           <button type="button" class="selector-strip selector-strip--next" data-dir="1" aria-label="Next screenshot" hidden>&rsaquo;</button>
           <div class="selector-captions" aria-live="polite">
-            <p class="selector-caption">I can add click buttons, toggles, multi-state buttons, bars and labels, either in free panels or docked under the vitals.</p>
-            <p class="selector-caption">Layout mode lets me drag and resize panels, snap them to a grid, edit exact positions and reset any one of them.</p>
+            <p class="selector-caption">I can add several kinds of buttons, plus bars and labels, in free panels or under the vitals.</p>
+            <p class="selector-caption">Layout mode lets me move, resize and reset panels.</p>
           </div>
           <p class="selector-count" aria-hidden="true" hidden>1 of 2</p>
         </div>
@@ -1320,7 +1370,7 @@
             <img src="images/mirestrider/18_packages.webp" width="1280" height="720" loading="lazy" decoding="async" alt="The Packages tab describing an example package with an Install button.">
           </a>
         </figure>
-        <p>Rules and scripts can be bundled into one package file to install, switch off or remove. The package format is for rules and definitions, not passwords, character names, variable values or screen layouts.</p>
+        <p>Packages move rules between my machines, and I plan to share them with other players on the Achaea Discord. Each can be installed, switched off or removed. The package format is for rules and definitions, not passwords, character names, variable values or screen layouts.</p>
       </div>
 
       <div class="project-item">
@@ -1356,51 +1406,195 @@
           </div>
           <button type="button" class="selector-strip selector-strip--next" data-dir="1" aria-label="Next screenshot" hidden>&rsaquo;</button>
           <div class="selector-captions" aria-live="polite">
-            <p class="selector-caption">The status window lists afflictions and defences side by side and updates as game data arrives.</p>
-            <p class="selector-caption">The inventory opens containers inside containers, with buttons to get, drop and put items.</p>
-            <p class="selector-caption">The Rift tab sorts stored items into columns. It learns which group each item belongs to from the game&rsquo;s own listing when I ask for it.</p>
-            <p class="selector-caption">The room window separates players, creatures and items. The Who window shows the game&rsquo;s online lists, grouped by city on its first tab.</p>
-            <p class="selector-caption">A rule can capture a block of game text into its own window.</p>
+            <p class="selector-caption">Afflictions and defenses update as game data arrives.</p>
+            <p class="selector-caption">Containers open inside containers.</p>
+            <p class="selector-caption">The Rift tab groups stored items.</p>
+            <p class="selector-caption">Room contents and online players have separate windows.</p>
+            <p class="selector-caption">A rule can capture game text into its own window.</p>
           </div>
           <p class="selector-count" aria-hidden="true" hidden>1 of 5</p>
         </div>
       </div>
 
       <div class="project-item">
-        <h4>Settings</h4>
-        <figure>
-          <a href="images/mirestrider/19_settings.webp" aria-label="Open full size: The settings window open on its Connection tab with four switches and a button for the logs folder.">
-            <img src="images/mirestrider/19_settings.webp" width="1280" height="720" loading="lazy" decoding="async" alt="The settings window open on its Connection tab with four switches and a button for the logs folder.">
-          </a>
-        </figure>
-        <p>One tabbed settings window gathers the client&rsquo;s options.</p>
-      </div>
-
-      <div class="project-item">
-        <h4>Moving over from Nexus</h4>
+        <h4>Moving over from Nexus and the DO queue</h4>
         <p>A converter reads a reflex export from Nexus, the game maker&rsquo;s own client, and writes rules for MireStrider. It reports what it skipped or could only approximate, and every converted rule starts switched off.</p>
+        <p>My old queue package only ran in Nexus, and my client needed the same behavior. The /do commands feed the game&rsquo;s command queue as balance and equilibrium return.</p>
       </div>
+    </div>
 
-      <div class="project-item">
-        <h4>The DO queue</h4>
-        <p>A set of /do commands feeds the game&rsquo;s own command queue as balance and equilibrium return. It replaces a queue package I used in Nexus.</p>
-      </div>
-
-      <div class="project-item">
-        <h4>Safety</h4>
-        <p>A master switch halts the rules. Commands sent by rules share a limit of four a second by default, which I can change globally or for a single rule; the DO queue and my own clicks and typing do not go through that limit. Converted rules start switched off until I turn each one on.</p>
-        <p>My own rule for the project is no unattended play: tools may react to what I do or to what the game sends, and must not play for me. The switch and the limit support that, but they cannot enforce it by themselves.</p>
-      </div>
+    <div class="project-group">
+      <h3>Design decisions</h3>
+      <ul class="project-list">
+        <li><strong>One program.</strong> I wanted the 3D map and client together. Godot let me build both in GDScript without a Lua layer.</li>
+        <li><strong>A stylized look.</strong> I tried realistic textures from ambientCG and Poly Haven, but they felt too realistic for the game. Free stylized asset packs suit a fantasy MUD better.</li>
+        <li><strong>No unattended play.</strong> My rule is that tools may react to what I or the game does, but must not play for me. A master switch halts rules. Rule commands share a default limit of four per second, adjustable globally or per rule. The DO queue and my own clicks and typing bypass it. These controls support my rule but can&rsquo;t enforce it.</li>
+      </ul>
     </div>
 
     <div class="project-group">
       <h3>How I built it</h3>
-      <p class="project-text">I worked in stages. The rules system was planned as ten numbered stages, from the engine core through variables, each kind of rule, buttons and the editor to the game-data windows, with each stage ending in tests and updated documents before the next began. Later features followed the same habit. The repository&rsquo;s documents are the master record: a design plan, build logs, a dated status file and hand-off notes that let a new session pick up where the last one stopped. I built it with an AI coding partner that wrote the code under written rules: wait to be told, do only what was asked, take location names from the map data, keep passwords and character data out of the repository, and leave all version control to me.</p>
+      <ul class="project-list">
+        <li><strong>My part:</strong> I decided what the client is, how it looks, what gets built next and what counts as working. I tested it and handled all version control.</li>
+        <li><strong>Claude&rsquo;s part:</strong> It wrote the code and kept the documents current. Each rule type was built, tested and reviewed against my requirements before the next.</li>
+        <li><strong>Staying on track:</strong> I work on two machines, and a project this size can lose its thread between sessions. Stages ended with tests and updated documents. Written rules told the AI to wait, do only what I asked and leave version control to me. Other rules covered map names and keeping passwords and character data out of the repository.</li>
+        <li><strong>A hard call:</strong> I tested with my main character of 17 years instead of a throwaway. It had the resources needed for testing and could walk Cyrene without being attacked. I accepted that a bug could get it killed and trusted the client not to risk a ban.</li>
+      </ul>
+    </div>
+
+    <div class="project-group">
+      <h3>Problems I solved</h3>
+      <ul class="project-list">
+        <li><strong>Empty Rift window:</strong> In live testing, the game never sent Rift data. The client was changed to request it at login and on refresh, and to learn item groups from the game&rsquo;s listing. The fix worked and is in the current build.</li>
+        <li><strong>GitHub&rsquo;s file limit:</strong> My first push was rejected because files exceeded 100 MB. I deleted the zip files and moved the asset packs into a separate repository.</li>
+      </ul>
+    </div>
+
+    <div class="project-group">
+      <h3>Current status, checked November 25, 2026</h3>
+      <p class="project-text">MireStrider is a working project in development.</p>
+      <ul class="project-list">
+        <li><strong>Seen working offline:</strong> 3D Cyrene, walking, an exit to another area, both maps, the docked terminal, an alias and its test field, a toggle button, bars and layout mode.</li>
+        <li><strong>Seen with sample data:</strong> game-data and capture windows, Packages and Settings.</li>
+        <li><strong>Automated tests only in this check:</strong> triggers, timers, keybinds, functions, script files, GMCP reactions, package installing, the DO queue and the Nexus converter. These weren&rsquo;t exercised on screen, and the tests ran without a display.</li>
+        <li><strong>Test results:</strong> 60 of 67 test scripts passed. Of the other seven, three need game data not in the repository, one targets an older map builder and three have failing checks.</li>
+        <li><strong>Planned, not built:</strong> the MireWisp breadcrumb trail, other city themes, the clock tower model, other area skylines and tag-driven skylines.</li>
+      </ul>
+    </div>
+
+    <p class="project-top"><a href="#paths">Back to the tiles</a></p>
+  </div>
+</section>
+
+<section class="project project--dungeon-table-book" id="dungeon-table-book" aria-labelledby="dungeon-table-book-title">
+  <div class="project-inner">
+    <h2 id="dungeon-table-book-title">Dungeon Table Book</h2>
+    <p class="project-lede">Dungeon Table Book turns the dice tables of tabletop role-playing games into a book you can open, flip through and roll on, on Windows and Android. These games have many good tables that help a game master make content, but each time you have to find the table in a book and follow the whole process again. I wanted an easier way to collect tables, use them again and again, and save results for later.</p>
+    <dl class="project-definitions">
+      <div>
+        <dt>Table</dt>
+        <dd>Both a list you roll dice on and the table where a coffee table book lives.</dd>
+      </div>
+      <div>
+        <dt>Book</dt>
+        <dd>Something made to be opened, browsed and returned to.</dd>
+      </div>
+    </dl>
+    <dl class="project-facts">
+      <div><dt>Platforms</dt><dd>Windows, Android</dd></div>
+      <div><dt>My role</dt><dd>Solo developer, with AI as a major tool</dd></div>
+      <div><dt>Status</dt><dd>Used privately; public edition not released</dd></div>
+    </dl>
+    <p class="project-text">It is built with HTML, CSS and JavaScript, packaged for Windows with Electron and for Android with Capacitor.</p>
+    <p class="project-text">The screenshots come from a separate edition that uses only openly licensed System Reference Document (SRD) material. They were taken on a Windows PC, including the e-reader and phone shapes, and the results shown are sample rolls.</p>
+
+    <div class="project-group">
+      <h3>What it does</h3>
+
+      <div class="project-item">
+        <h4>Tables you can roll</h4>
+        <div class="selector" role="region" aria-roledescription="carousel" aria-label="Tables you can roll screenshots" tabindex="0">
+          <button type="button" class="selector-strip selector-strip--prev" data-dir="-1" aria-label="Previous screenshot" hidden>&lsaquo;</button>
+          <div class="selector-stage">
+            <figure class="selector-slide">
+              <a href="images/dungeon-table-book/01_contents.webp" aria-label="Open full size: An open pixel-art book showing a contents page that lists tables and the die each one uses.">
+                <img src="images/dungeon-table-book/01_contents.webp" width="1280" height="720" loading="lazy" decoding="async" alt="An open pixel-art book showing a contents page that lists tables and the die each one uses.">
+              </a>
+            </figure>
+            <figure class="selector-slide">
+              <a href="images/dungeon-table-book/02_table_roll.webp" aria-label="Open full size: An open book with a Wand of Wonder roll of 91 on the left page and the matching table row highlighted on the right.">
+                <img src="images/dungeon-table-book/02_table_roll.webp" width="1280" height="720" loading="lazy" decoding="async" alt="An open book with a Wand of Wonder roll of 91 on the left page and the matching table row highlighted on the right.">
+              </a>
+            </figure>
+          </div>
+          <button type="button" class="selector-strip selector-strip--next" data-dir="1" aria-label="Next screenshot" hidden>&rsaquo;</button>
+          <div class="selector-captions" aria-live="polite">
+            <p class="selector-caption">The book opens to its contents. Tables are listed by group, each with the die or cards it uses, and choosing one turns to its pages.</p>
+            <p class="selector-caption">Each table has its own two pages. A roll shows the result on the left and highlights the matching row in the full table on the right.</p>
+          </div>
+          <p class="selector-count" aria-hidden="true" hidden>1 of 2</p>
+        </div>
+      </div>
+
+      <div class="project-item">
+        <h4>A deck with its own cards</h4>
+        <figure>
+          <a href="images/dungeon-table-book/03_card_draw.webp" aria-label="Open full size: An open book showing a drawn pixel-art ace of clubs with an iron golem, beside the list of every card in the deck.">
+            <img src="images/dungeon-table-book/03_card_draw.webp" width="1280" height="720" loading="lazy" decoding="async" alt="An open book showing a drawn pixel-art ace of clubs with an iron golem, beside the list of every card in the deck.">
+          </a>
+        </figure>
+        <p>For the Deck of Illusions, a draw shows the card itself, what appears and the rules for it. Both editions use a pixel-art deck made for this project. Its pictures were generated on my own PC, and code draws the frames, card numbers and card back.</p>
+      </div>
+
+      <div class="project-item">
+        <h4>Two rulesets</h4>
+        <figure>
+          <a href="images/dungeon-table-book/04_settings.webp" aria-label="Open full size: A settings page with a choice between SRD 5.1 and SRD 5.2.1, switches for music and E-ink mode, and a page of credits.">
+            <img src="images/dungeon-table-book/04_settings.webp" width="1280" height="720" loading="lazy" decoding="async" alt="A settings page with a choice between SRD 5.1 and SRD 5.2.1, switches for music and E-ink mode, and a page of credits.">
+          </a>
+        </figure>
+        <p>The SRD edition switches between the 2014 and 2024 rules, with 32 tables for one and 31 for the other. Each ruleset keeps its own tables. The same page has the music and E-ink switches and the credits.</p>
+      </div>
+
+      <div class="project-item">
+        <h4>E-ink mode</h4>
+        <figure class="project-figure--tall">
+          <a href="images/dungeon-table-book/05_eink.webp" aria-label="Open full size: A plain black-and-white page showing a Bag of Beans roll, with large buttons to change pages.">
+            <img src="images/dungeon-table-book/05_eink.webp" width="718" height="968" loading="lazy" decoding="async" alt="A plain black-and-white page showing a Bag of Beans roll, with large buttons to change pages.">
+          </a>
+        </figure>
+        <p>E-ink mode is made for e-readers. It fills the screen with one plain, high-contrast page, drops the page-turn animation and uses buttons to move through long lists. This picture is an e-reader-shaped window on a PC.</p>
+      </div>
+
+      <div class="project-item">
+        <h4>One page on an upright screen</h4>
+        <figure class="project-figure--phone">
+          <a href="images/dungeon-table-book/06_phone_view.webp" aria-label="Open full size: A narrow, phone-shaped view of one book page with a Horn of Valhalla roll and buttons for the left and right pages.">
+            <img src="images/dungeon-table-book/06_phone_view.webp" width="489" height="978" loading="lazy" decoding="async" alt="A narrow, phone-shaped view of one book page with a Horn of Valhalla roll and buttons for the left and right pages.">
+          </a>
+        </figure>
+        <p>On an upright screen, the book shows one page at a time, with buttons to move between the left and right pages. This picture is a phone-shaped window on a PC.</p>
+      </div>
+
+      <div class="project-item">
+        <h4>Dragon Hoard generator</h4>
+        <p>Some tables work together to build one larger result. My own private edition has a Dragon Hoard generator that builds a treasure hoard, weighted by 20 dragon types. Parts of the design are not built yet. It is not in the SRD edition and is not pictured here.</p>
+      </div>
+
+      <div class="project-item">
+        <h4>Cards and saved results</h4>
+        <p>The private edition also makes spell and item cards, offers extra card styles and saves PDFs of cards. It can save hoards to come back to.</p>
+      </div>
+    </div>
+
+    <div class="project-group">
+      <h3>Design decisions</h3>
+      <ul class="project-list">
+        <li><strong>A book, not a list of menus.</strong> The app has a cover, a contents page and turning pages, because a book is made to be opened, browsed and returned to.</li>
+        <li><strong>Two separate editions.</strong> My private edition holds text from books I own, so it stays on my own devices. The edition meant for the public is a separate app that uses only SRD material, and automated tests help keep private files out of it.</li>
+        <li><strong>A screen mode for e-readers.</strong> One of the devices I use is an e-reader, so the app has its own E-ink mode.</li>
+        <li><strong>Pixel art for the deck.</strong> I knew AI-generated images often have flaws, so I had the AI create pixelated versions for the cards. Pixelating hides small flaws, and pixel art matches the style of my design.</li>
+      </ul>
+    </div>
+
+    <div class="project-group">
+      <h3>How I built it</h3>
+      <p class="project-text">I worked alone, with AI as a major tool. An AI coding assistant, Claude, wrote code, ran the automated tests, and checked the app by running it from scripts and looking at screenshots. For the new deck, a model running on my own PC generated the pictures, I gave direction and made choices on pictures, and Claude suggested the rest.</p>
     </div>
 
     <div class="project-group">
       <h3>Current status</h3>
-      <p class="project-text">MireStrider is a working project in development. In an offline check of the current version, the 3D Cyrene, walking, taking an exit to another area, the minimap and full map, the docked terminal, an alias and the rule editor&rsquo;s test field, a toggle button, bars and layout mode were all seen working. The game-data windows, the capture window, the Packages tab and the settings window were seen on screen with sample data. Triggers, timers, keybinds, functions, script files, GMCP reactions, package installing, the DO queue and the Nexus converter are built and covered by automated tests that run without a display; they were not exercised on screen in this check. Of 67 test scripts, 60 passed and 7 did not: 3 need captured game data that is not in the repository, 1 was written for an older version of the map builder, and 3 have failing checks. The MireWisp breadcrumb trail, themes for other cities, the clock tower model, skylines for other areas and tag-driven skylines are planned and not built.</p>
+      <p class="project-text">I use the private edition on my PC, e-reader and phone, and I have checked its features on all three. For card PDFs, Claude looked at pages made on Windows and on an Android emulator.</p>
+      <p class="project-text">The SRD edition is not released. I expect it to work like the private edition, but I have not tested it myself, and the two are not identical. Scripts rolled every number on every table on Windows before the new deck was added. The current Android build is installed on my phone and e-reader. On each, a script checked that all the deck pictures load, and Claude looked at one drawn card. The tables have not been checked on either device. On the e-reader, E-ink mode was turned on just for that check. All 79 automated tests for the private edition and all 75 for the SRD edition pass.</p>
+      <p class="project-text">Before a public release, the rights for some art and sounds need to be confirmed, and Android signing and a Windows installer are still to do. Planned features include building your own tables and generators in the app, and more generators.</p>
+    </div>
+
+    <div class="project-group">
+      <h3>Credits</h3>
+      <p class="project-text">This work includes material taken from the System Reference Document 5.1 (&ldquo;SRD 5.1&rdquo;) by Wizards of the Coast LLC and available at https://dnd.wizards.com/resources/systems-reference-document. The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License available at https://creativecommons.org/licenses/by/4.0/legalcode.</p>
+      <p class="project-text">This work includes material from the System Reference Document 5.2.1 (&ldquo;SRD 5.2.1&rdquo;) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.</p>
+      <p class="project-text">Book art: Complete UI Book Styles Pack by Crusenho Agus Hennihuno (crusenho.itch.io/complete-ui-book-styles-pack), stretched and scaled; front cover adapted from it.</p>
+      <p class="project-text">Compatible with fifth edition.</p>
     </div>
 
     <p class="project-top"><a href="#paths">Back to the tiles</a></p>
